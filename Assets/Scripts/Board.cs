@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Board : MonoBehaviour
@@ -74,5 +75,15 @@ public class Board : MonoBehaviour
         int x = Mathf.RoundToInt(worldPos.x / cellSize);
         int y = Mathf.RoundToInt(worldPos.y / cellSize);
         return new Vector2Int(x, y);
+    }
+
+    public List<Vector2Int> GetEmptyCells()
+    {
+        var result = new List<Vector2Int>();
+        for (int x = 0; x < width; x++)
+            for (int y = 0; y < height; y++)
+                if (placedTiles[x, y] == null)
+                    result.Add(new Vector2Int(x, y));
+        return result;
     }
 }

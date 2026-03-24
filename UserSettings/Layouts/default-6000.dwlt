@@ -120,7 +120,7 @@ MonoBehaviour:
   m_MinSize: {x: 400, y: 100}
   m_MaxSize: {x: 32384, y: 16192}
   vertical: 0
-  controlID: 42
+  controlID: 58
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -199,7 +199,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 52
+  controlID: 59
   draggingID: 0
 --- !u!114 &9
 MonoBehaviour:
@@ -225,7 +225,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 53
+  controlID: 60
   draggingID: 0
 --- !u!114 &10
 MonoBehaviour:
@@ -380,7 +380,7 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 
+      m_SelectedIDs: cc710000
       m_LastClickedID: 0
       m_ExpandedIDs: 08fbffff
       m_RenameOverlay:
@@ -1315,7 +1315,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets
+    - Assets/Scripts
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1325,15 +1325,15 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets
+  - Assets/Scripts
   m_LastFoldersGridSize: 16
   m_LastProjectPath: C:\Users\main\Documents\UnityProject\Test\suijin-taisen
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
-    m_SelectedIDs: 5c940000
-    m_LastClickedID: 37980
+    m_SelectedIDs: be940000
+    m_LastClickedID: 38078
     m_ExpandedIDs: 000000005c94000000ca9a3b
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1391,7 +1391,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: 
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 0
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: c623000088e4000034980000769c0000ee8e0000b4050100000000006af800000830010084360100823601006a0101007a010100520101006201010082010100860101002e01010050a20000249a0000daa3000078b8000096ba0000d0d2000016cd0000baac0000c0ac00006aa400003a9d000024590100c0a10000c2a300008c9c000088ec0000107e010004fc0200a683010004f70000f6ec00000e060100bae001005a350100dc2f01000c460100d22f0100441d0100f25a01003819010034190100ca1c0100ec0b01004e170100c8120100fa110100be130100c8130100c01301007c40010084400100484001005c40010038400100544001006c400100ee360100e8140100a04d0100ee140100e43601009a4d01007014010012800100921301005a610100
     m_RenameOverlay:
       m_UserAcceptedRename: 0

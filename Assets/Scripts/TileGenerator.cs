@@ -55,7 +55,7 @@ public class TileGenerator
     public static void AssignTilesToPool()
     {
         // Find the TilePool in the scene
-        TilePool pool = Object.FindObjectOfType<TilePool>();
+        TilePool pool = Object.FindFirstObjectByType<TilePool>();
         if (pool == null)
         {
             Debug.LogError("No TilePool found in scene!");
