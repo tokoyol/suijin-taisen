@@ -86,4 +86,27 @@ public class Board : MonoBehaviour
                     result.Add(new Vector2Int(x, y));
         return result;
     }
+
+    public void PlaceTileTemp(TileData data, int x, int y, int owner)
+    {
+        if (!IsInBounds(x, y) || placedTiles[x, y] != null) return;
+        GameObject tileObj = Instantiate(tilePrefab, GridToWorld(x, y), Quaternion.identity);
+        tileObj.transform.parent = transform;
+        Tile tile = tileObj.GetComponent<Tile>();
+        tile.gridPosition = new Vector2Int(x, y);
+        tile.Setup(data, owner);
+        placedTiles[x, y] = tile;
+    }
+
+    public void RemoveTileTemp(int x, int y)
+    {
+        if (!IsInBounds(x, y) || placedTiles[x, y] == null) return;
+        Destroy(placedTiles[x, y].gameObject);
+        placedTiles[x, y] = null;
+    }
+
+    public Tile[,] GetPlacedTiles()
+    {
+        return placedTiles;
+    }
 }

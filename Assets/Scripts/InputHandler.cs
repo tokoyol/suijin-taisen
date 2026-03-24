@@ -44,19 +44,39 @@ public class InputHandler : MonoBehaviour
 
     IEnumerator AITurn()
     {
-        yield return new WaitForSeconds(0.8f); // brief pause so it feels natural
+        yield return new WaitForSeconds(0.8f);
 
-        // Pick a random tile from AI hand
         if (player2Hand.hand.Count == 0) { playerTurn = true; yield break; }
-        TileData aiTile = player2Hand.hand[Random.Range(0, player2Hand.hand.Count)];
 
-        // Find a random empty cell
         List<Vector2Int> emptyCells = board.GetEmptyCells();
         if (emptyCells.Count == 0) { playerTurn = true; yield break; }
 
-        Vector2Int cell = emptyCells[Random.Range(0, emptyCells.Count)];
-        board.PlaceTile(aiTile, cell.x, cell.y, 2);
-        player2Hand.RemoveTile(aiTile);
+        // Find the best tile + cell combination
+        TileData bestTile = null;
+        Vector2Int bestCell = Vector2Int.zero;
+        int bestScore = -1;
+
+        foreach (TileData tile in player2Hand.hand)
+        {
+            foreach (Vector2Int cell in emptyCells)
+            {
+                // Temporarily place the tile to check score
+                board.PlaceTileTemp(tile, cell.x, cell.y, 2);
+                ScoreChecker checker = new ScoreChecker(board.GetPlacedTiles(), board.width, board.height);
+                int score = checker.CheckAllHands(cell.x, cell.y);
+                board.RemoveTileTemp(cell.x, cell.y);
+
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    bestTile = tile;
+                    bestCell = cell;
+                }
+            }
+        }
+
+        board.PlaceTile(bestTile, bestCell.x, bestCell.y, 2);
+        player2Hand.RemoveTile(bestTile);
         player2Hand.DrawToFull();
 
         playerTurn = true;
